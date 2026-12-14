@@ -26,8 +26,13 @@ html,body{margin:0;height:100%;background:#0a0722;overflow:hidden;overscroll-beh
 <script>
 const c=document.getElementById('jeu'),a=document.getElementById('attente');
 for(const e of ['touchstart','touchmove','touchend','gesturestart','contextmenu'])c.addEventListener(e,x=>x.preventDefault(),{passive:false});
-const s=document.createElement('script');s.src='Build/201bf33e3b21b85e42f8bed61c7ca0c0.loader.js';
-s.onload=()=>createUnityInstance(c,{dataUrl:'Build/32bafae8a648029eb25df5f983bf580a.data.unityweb',frameworkUrl:'Build/e61fbe9b0bd4898f0e9eb4b3439fed93.framework.js.unityweb',codeUrl:'Build/7108d17e07af4764811bb0c1048730fb.wasm.unityweb',streamingAssetsUrl:'StreamingAssets',companyName:'Prototype',productName:'Bandana Run',productVersion:'0.1',devicePixelRatio:Math.min(window.devicePixelRatio||1,2)},p=>{document.querySelector('#barre i').style.width=100*p+'%'}).then(u=>{window.unity=u;a.remove()}).catch(e=>{document.getElementById('info').textContent='Le jeu ne se lance pas : '+e});
+const s=document.createElement('script');s.src='Build/dbb4eabaa7337520f9315c5f93d01c05.loader.js';
+s.onload=()=>createUnityInstance(c,{dataUrl:'Build/645f26796d8e0b18457466fa7e7d5826.data.unityweb',frameworkUrl:'Build/e61fbe9b0bd4898f0e9eb4b3439fed93.framework.js.unityweb',codeUrl:'Build/35db7d76c84d2b1cd6372395b0f9aa09.wasm.unityweb',streamingAssetsUrl:'StreamingAssets',companyName:'Prototype',productName:'Bandana Run',productVersion:'0.1',devicePixelRatio:Math.min(window.devicePixelRatio||1,2)},p=>{document.querySelector('#barre i').style.width=100*p+'%'}).then(u=>{window.unity=u;a.remove();net(u)}).catch(e=>{document.getElementById('info').textContent='Le jeu ne se lance pas : '+e});
+// Téléphone trop lent : on baisse un peu la finesse de l'image, et on revient en arrière si ça n'apporte rien.
+function net(u){const M=u.Module,d0=M.devicePixelRatio;let n=0,t0=0,avant=0,fini=false;
+const f=t=>{if(fini)return;if(document.hidden||t-t0>6000){t0=t;n=0}n++;if(t-t0>3000){const ms=(t-t0)/n;t0=t;n=0;
+if(avant){if(ms>avant*.88){M.devicePixelRatio=d0;fini=true}avant=0}else if(ms>19.5&&M.devicePixelRatio>1.2){avant=ms;M.devicePixelRatio=Math.max(1.2,M.devicePixelRatio*.75)}}requestAnimationFrame(f)};
+setTimeout(()=>requestAnimationFrame(t=>{t0=t;f(t)}),4000)}
 s.onerror=()=>{document.getElementById('info').textContent='Fichier du jeu introuvable.'};document.body.appendChild(s);
 </script>
 </body>
